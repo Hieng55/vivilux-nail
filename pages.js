@@ -43,7 +43,7 @@ const directions = `<a href="https://www.google.com/maps/dir/?api=1&amp;destinat
 const hero = `<section class="hero">
 <picture>
   <source media="(max-width: 760px)" srcset="images/hero-mobile.webp" width="1024" height="1536">
-  <img src="images/hero.webp" width="1774" height="887" alt="Nude French manicure on champagne satin" fetchpriority="high">
+  <img src="images/hero.webp" width="2400" height="1372" alt="Soft nude manicure" fetchpriority="high">
 </picture>
 <div class="intro"><p class="eyebrow">Welcome to</p><h1>Vivilux Nails</h1>
 <p class="description">Personalized nail care and relaxing spa treatments in Newton, Massachusetts.</p>

@@ -100,7 +100,7 @@ export function seoHead(page, { tel, fb, google, weekdays }) {
 <meta property="og:title" content="${escape(title)}">
 <meta property="og:description" content="${escape(description)}">
 <meta property="og:image" content="${image}">
-<meta property="og:image:alt" content="Nude French manicure on champagne satin">
+<meta property="og:image:alt" content="Soft nude manicure and a ring among white daisies">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${escape(title)}">
 <meta name="twitter:description" content="${escape(description)}">
