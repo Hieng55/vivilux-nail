@@ -1,5 +1,17 @@
 import { seoHead } from "./seo.js";
 import menu, { refreshments } from "./menu.js";
+import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
+
+// Vite copies public files without fingerprinting their names.
+function heroAsset(name) {
+  const path = `images/${name}.webp`;
+  const bytes = readFileSync(new URL(`./public/${path}`, import.meta.url));
+  const version = createHash("sha256").update(bytes).digest("hex").slice(0, 12);
+  return `${path}?v=${version}`;
+}
+const desktopHero = heroAsset("hero");
+const mobileHero = heroAsset("hero-mobile");
 const pages = {
   index: "Home",
   about: "About Us",
@@ -42,8 +54,8 @@ const hoursList = `<ul class="hours-list">${weekdays.map((day, i) => `<li data-d
 const directions = `<a href="https://www.google.com/maps/dir/?api=1&amp;destination=${location}" target="_blank" rel="noopener noreferrer">Get Directions</a>`;
 const hero = `<section class="hero">
 <picture>
-  <source media="(max-width: 760px)" srcset="images/hero-mobile.webp" width="1024" height="1536">
-  <img src="images/hero.webp" width="2400" height="1372" alt="Soft nude manicure" fetchpriority="high">
+  <source media="(max-width: 760px)" srcset="${mobileHero}" width="1024" height="1536">
+  <img src="${desktopHero}" width="2400" height="1372" alt="Soft nude manicure" fetchpriority="high">
 </picture>
 <div class="intro"><p class="eyebrow">Welcome to</p><h1>Vivilux Nails</h1>
 <p class="description">Personalized nail care and relaxing spa treatments in Newton, Massachusetts.</p>
@@ -245,7 +257,7 @@ export function render(page) {
     contact,
   };
   return `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<link rel="icon" type="image/png" href="images/vivilux-nails.png">${seoHead(page, { tel, fb, google, weekdays })}
+<link rel="icon" type="image/png" href="images/vivilux-nails.png">${seoHead(page, { tel, fb, google, weekdays, desktopHero })}
 <link rel="stylesheet" href="./assets/css/common.css"></head><body>
 <header class="site-header">${brand}
 <button class="menu-toggle" aria-label="Open navigation" aria-controls="nav" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path id="menu-icon" d="M4 6h16M4 12h16M4 18h16"/></svg></button>

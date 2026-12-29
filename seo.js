@@ -40,10 +40,10 @@ export function searchFiles() {
   };
 }
 
-export function seoHead(page, { tel, fb, google, weekdays }) {
+export function seoHead(page, { tel, fb, google, weekdays, desktopHero }) {
   const [title, description, type] = metadata[page];
   const url = urlFor(page);
-  const image = origin + "/images/hero.webp";
+  const image = origin + "/" + desktopHero;
   const salon = {
     "@type": "NailSalon",
     "@id": origin + "/#salon",
