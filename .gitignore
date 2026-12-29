@@ -1,0 +1,9 @@
+node_modules/
+dist/
+*.log
+.DS_Store
+Thumbs.db
+vivilux-nails.zip
+.env
+.env.*
+!.env.example

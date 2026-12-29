@@ -1,0 +1,84 @@
+﻿@import "./components/reviews.css";
+@import "@fontsource/forum/latin-400.css";
+@import "@fontsource/jost/latin-400.css";
+@import "@fontsource/jost/latin-500.css";
+@import "./components/header.css";
+@import "./components/about.css";
+@import "./components/gallery.css";
+@import "./components/services.css";
+@import "./components/contact.css";
+@import "./components/hero.css";
+@import "./components/footer.css";
+:root {
+  --color-brand: #70462f;
+  --color-brand-dark: #402619;
+  --color-canvas: #faf3e8;
+  --color-surface: #fffaf2;
+  --color-text: #402619;
+  --color-border: #e2d1bb;
+  --font-body: "Jost", Arial, sans-serif;
+  --font-display: "Forum", Georgia, serif;
+  --header-height: 97px;
+  --content-gutter: clamp(18px, 3vw, 40px);
+  --transition-fast: 180ms ease;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  color: var(--color-text);
+  background: var(--color-canvas);
+  font-family: var(--font-body);
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  margin-top: 0;
+  font-family: var(--font-display);
+  font-weight: 400;
+}
+
+img,
+svg {
+  display: block;
+  max-width: 100%;
+}
+
+button,
+a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-brand-dark);
+  outline-offset: 3px;
+}
+
+main {
+  min-height: calc(100vh - var(--header-height));
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+
+

@@ -1,0 +1,424 @@
+﻿.about {
+  padding: clamp(80px, 9vw, 140px) var(--content-gutter);
+  background:
+    radial-gradient(circle at 12% 24%, rgb(255 255 255 / 92%), transparent 32%),
+    #faf3e8;
+}
+
+.about__layout {
+  display: grid;
+  grid-template-columns: minmax(320px, 0.9fr) minmax(500px, 1.1fr);
+  align-items: center;
+  gap: 64px clamp(52px, 7vw, 110px);
+  width: min(1240px, 100%);
+  margin: 0 auto;
+}
+
+.about__visual {
+  position: relative;
+  width: min(100%, 480px);
+  margin: 100px auto 0;
+}
+
+.about__image-frame {
+  position: relative;
+  aspect-ratio: 0.78;
+  overflow: hidden;
+  border: 1px solid rgb(138 95 55 / 34%);
+  border-radius: 240px 240px 28px 28px;
+  box-shadow: 0 24px 70px rgb(95 65 39 / 17%);
+}
+
+.about__image-frame::after {
+  position: absolute;
+  inset: 14px;
+  border: 1px solid rgb(255 255 255 / 78%);
+  border-radius: 220px 220px 20px 20px;
+  content: "";
+  pointer-events: none;
+}
+
+.about__image-frame img,
+.about__image-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+}
+
+.about__image-frame video {
+  background: #e2d1bb;
+}
+
+.about__image-frame::before {
+  position: absolute;
+  z-index: 1;
+  inset: 45% 0 0;
+  background: linear-gradient(transparent, rgb(45 19 25 / 72%));
+  content: "";
+}
+
+.about__image-caption {
+  position: absolute;
+  z-index: 2;
+  right: 34px;
+  bottom: 34px;
+  left: 34px;
+  color: var(--color-surface);
+}
+
+.about__image-caption span {
+  display: block;
+  margin-bottom: 5px;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.about__image-caption strong {
+  font-family: var(--font-display);
+  font-size: clamp(30px, 3vw, 44px);
+  font-weight: 400;
+}
+
+.about-heading {
+  margin-bottom: clamp(26px, 2.6vw, 40px);
+}
+.about-heading .section-kicker {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin: 0 0 14px;
+  color: #79512b;
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.about-heading .section-kicker::before,
+.about-heading .section-kicker::after {
+  width: 56px;
+  height: 1px;
+  background: linear-gradient(to right, #ad7b3d, transparent);
+  content: "";
+}
+.about-heading .section-kicker::before {
+  display: none;
+  transform: scaleX(-1);
+}
+
+.about__title {
+  margin: 0;
+  color: #402619;
+  font-size: clamp(54px, 5.5vw, 84px);
+  letter-spacing: -0.035em;
+  line-height: 1;
+}
+.about__title span {
+  display: inline-block;
+  position: relative;
+  color: #92612c;
+  transform: skewX(-10deg);
+}
+.about__title svg {
+  position: absolute;
+  top: 93%;
+  left: -4%;
+  width: 112%;
+  max-width: none;
+  color: #c29350;
+}
+
+.commitment h3 {
+  font-size: clamp(35px, 4vw, 58px);
+  margin-bottom: 24px;
+}
+
+.commitment p,
+.about__content > p:not(.section-kicker) {
+  max-width: 690px;
+  margin: 0 0 16px;
+  color: #593c2b;
+  font-size: 16px;
+  line-height: 1.75;
+}
+
+.about__details {
+  display: grid;
+  gap: 14px;
+  margin-top: 32px;
+}
+
+.detail-card {
+  display: grid;
+  grid-template-columns: 48px 1fr;
+  align-items: center;
+  gap: 16px;
+  min-height: 82px;
+  padding: 14px 20px;
+  color: #593c2b;
+  background: rgb(255 255 255 / 76%);
+  border: 1px solid rgb(138 95 55 / 18%);
+  border-radius: 18px;
+  font-size: 14px;
+  line-height: 1.45;
+  text-decoration: none;
+  transition:
+    border-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+a.detail-card:hover,
+a.detail-card:focus-visible {
+  border-color: rgb(138 95 55 / 50%);
+  transform: translateX(4px);
+}
+
+.detail-card__number {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  color: var(--color-surface);
+  background: var(--color-brand);
+  border-radius: 50%;
+  font-weight: 500;
+}
+
+.detail-card strong {
+  display: block;
+  margin-bottom: 3px;
+  color: #402619;
+  font-weight: 500;
+}
+
+.hours-card {
+  margin-top: 0;
+  padding: clamp(22px, 3vw, 34px);
+  background: rgb(255 255 255 / 78%);
+  border: 1px solid rgb(138 95 55 / 18%);
+  border-radius: 24px;
+  box-shadow: 0 26px 60px rgb(95 65 39 / 12%);
+}
+
+.hours-card__header {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 22px;
+}
+
+.hours-card__header p {
+  margin: 0 0 7px;
+  color: var(--color-brand);
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.hours-card__header h2,
+.hours-card__header h3 {
+  margin: 0;
+  color: #402619;
+  font-size: 34px;
+  line-height: 1;
+}
+
+.hours-card__status {
+  flex: 0 0 auto;
+  padding: 8px 13px;
+  color: #593c2b;
+  background: #efdfcb;
+  border: 1px solid rgb(138 95 55 / 22%);
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 500;
+}
+
+.hours-card__status.is-open {
+  color: #3f6b4c;
+  background: #eaf4ed;
+  border-color: #c9dfcf;
+}
+
+.hours-list {
+  display: grid;
+  gap: 9px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hours-list li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 48px;
+  padding: 11px 15px;
+  color: #593c2b;
+  background: rgb(255 255 255 / 62%);
+  border: 1px solid rgb(138 95 55 / 14%);
+  border-radius: 13px;
+  font-size: 13.5px;
+}
+
+.hours-list li.is-today {
+  color: #402619;
+  background: #efdfcb;
+  border-color: rgb(138 95 55 / 36%);
+  box-shadow: inset 3px 0 var(--color-brand);
+  font-weight: 500;
+}
+
+.hours-list li.is-today > span:first-child::after {
+  margin-left: 9px;
+  padding: 3px 7px;
+  color: var(--color-surface);
+  background: var(--color-brand);
+  border-radius: 999px;
+  content: "Today";
+  font-size: 13.5px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  vertical-align: 1px;
+}
+
+.hours-list .time-range {
+  flex: 0 0 auto;
+  text-align: right;
+  white-space: nowrap;
+}
+
+.about__call {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 150px;
+  min-height: 50px;
+  margin-top: 30px;
+  padding: 12px 24px;
+  color: var(--color-surface);
+  background: var(--color-brand);
+  border: 1px solid var(--color-brand);
+  border-radius: 999px;
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+  text-transform: uppercase;
+  transition:
+    background-color var(--transition-fast),
+    transform var(--transition-fast);
+}
+
+.about__call:hover,
+.about__call:focus-visible {
+  background: var(--color-brand-dark);
+  transform: translateY(-2px);
+}
+
+@media (max-width: 980px) {
+  .about__layout {
+    grid-template-columns: 1fr;
+    gap: 64px;
+  }
+
+  .about__content {
+    order: -1;
+  }
+  .about-heading {
+    text-align: center;
+  }
+  .about-heading .section-kicker {
+    justify-content: center;
+    margin-bottom: 12px;
+  }
+  .about-heading .section-kicker::before {
+    display: block;
+  }
+
+  .about__visual {
+    width: min(88%, 500px);
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 600px) {
+  .about {
+    padding-top: 72px;
+    padding-bottom: 78px;
+  }
+
+  .about__title {
+    font-size: clamp(44px, 15vw, 66px);
+  }
+
+  .about__content > p:not(.section-kicker) {
+    font-size: 15px;
+  }
+
+  .about__visual {
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  .about__floating-card strong {
+    font-size: 25px;
+  }
+
+  .about__image-caption {
+    right: 22px;
+    bottom: 28px;
+    left: 22px;
+  }
+
+  .detail-card {
+    grid-template-columns: 42px 1fr;
+    gap: 13px;
+    padding: 13px 14px;
+  }
+
+  .detail-card__number {
+    width: 42px;
+    height: 42px;
+  }
+
+  .hours-card__header {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .hours-list li {
+    gap: 6px;
+    padding-inline: 10px;
+    font-size: 13.5px;
+  }
+
+  .hours-list li.is-today > span:first-child::after {
+    margin-left: 5px;
+    padding-inline: 5px;
+    letter-spacing: 0.02em;
+  }
+}
+@media (max-width: 420px) {
+  .hours-list li.is-today > span:after {
+    display: none;
+  }
+  .hours-list {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .hours-card {
+    padding: 14px;
+  }
+  .about__layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

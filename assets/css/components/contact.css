@@ -1,0 +1,224 @@
+﻿.contact {
+  background:
+    radial-gradient(ellipse at top left, #fffaf3, transparent 62%), #f5e8d8;
+  padding-top: clamp(62px, 6vw, 96px);
+}
+.contact :is(h1, h2) {
+  margin-bottom: 22px;
+}
+.contact-intro {
+  max-width: 670px;
+  margin: 0 auto clamp(36px, 4vw, 56px);
+  text-wrap: balance;
+  line-height: 1.7;
+  color: #5f4331;
+}
+.contact-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.17fr) minmax(0, 1fr);
+  gap: 24px;
+  max-width: 1120px;
+  margin: auto;
+  text-align: left;
+}
+.contact-card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: #fffdf9ed;
+  border: 1px solid #e6d5c4;
+  border-radius: 24px;
+  padding: clamp(24px, 2.25vw, 34px);
+  line-height: 1.65;
+  box-shadow: 0 20px 45px #6f422813;
+}
+.contact-card:after {
+  content: "";
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: 94px;
+  height: 94px;
+  border-bottom-left-radius: 100%;
+  background: #97653d16;
+  z-index: -1;
+}
+.contact-hours {
+  grid-row: span 2;
+  padding: clamp(24px, 3vw, 42px);
+}
+.contact-icon {
+  display: grid;
+  place-items: center;
+  width: 50px;
+  height: 50px;
+  padding: 15px;
+  border-radius: 50%;
+  color: white;
+  background: var(--color-brand);
+  stroke: currentColor;
+  fill: none;
+  stroke-width: 1.6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.contact-label,
+.contact-social strong {
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0.17em;
+  text-transform: uppercase;
+}
+.contact-label {
+  margin: 20px 0 4px;
+  color: var(--color-brand);
+}
+.contact-card h3 {
+  line-height: 1.1;
+  margin: 0 0 17px;
+}
+.contact address {
+  font-style: normal;
+}
+.contact .hours-card__header {
+  align-items: center;
+  flex-direction: row;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.contact-hours h3 {
+  margin: 0;
+}
+.contact .hours-list {
+  gap: 12px;
+}
+.contact .hours-list li {
+  font-size: 15px;
+  gap: 8px;
+  min-height: 53px;
+}
+.contact .hours-list li.is-today > span:first-child:after {
+  display: none;
+}
+.contact-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+}
+.contact-actions a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 19px;
+  border-radius: 32px;
+  font-weight: 500;
+  font-size: 14px;
+  text-decoration: none;
+  background: var(--color-brand);
+  color: white;
+}
+.contact-phone {
+  color: var(--color-surface);
+  background: var(--color-brand);
+  border-color: transparent;
+}
+.contact-phone:after {
+  background: #fff6e913;
+}
+.contact-phone .contact-label {
+  color: inherit;
+}
+.contact-phone p:not(.contact-label) {
+  margin: 4px 0;
+}
+.contact-phone .contact-icon,
+.contact-phone .contact-actions a {
+  background: var(--color-surface);
+  color: var(--color-brand);
+}
+.contact-actions a:hover {
+  background: var(--color-brand-dark);
+  color: white;
+}
+.contact-social {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 24px;
+  padding-top: 18px;
+  border-top: 1px solid #ffffff44;
+}
+.contact-social .social-links a {
+  width: 40px;
+  height: 40px;
+}
+.contact-social img {
+  width: 21px;
+  height: 21px;
+}
+.contact iframe {
+  width: min(100%, 1120px);
+  height: 450px;
+  border: 0;
+  margin-top: 45px;
+  border-radius: 24px;
+  display: block;
+  margin-inline: auto;
+}
+@media (max-width: 850px) {
+  .contact-grid {
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 620px;
+  }
+  .contact iframe {
+    height: 320px;
+  }
+}
+@media (max-width: 480px) {
+  .contact-card {
+    padding: 20px;
+  }
+  .contact .hours-list li {
+    font-size: 13px;
+    padding: 10px 8px;
+  }
+  .contact-actions a {
+    padding: 10px 14px;
+  }
+  .contact .hours-card__status {
+    font-size: 13px;
+    padding: 6px 9px;
+  }
+  .contact-social strong {
+    font-size: 13px;
+  }
+}
+.social-links {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+}
+
+.social-links a {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: white;
+  border: 1px solid var(--color-border);
+}
+.social-links a:hover {
+  border-color: var(--color-brand);
+}
+.gallery__cta a {
+  gap: 10px;
+}
+.gallery__cta img {
+  border-radius: 50%;
+  background: white;
+}
+
