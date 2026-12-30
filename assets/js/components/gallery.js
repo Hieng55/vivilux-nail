@@ -38,7 +38,6 @@
     const sourceImage = galleryItems[currentIndex].querySelector("img");
     lightboxImage.src = sourceImage.currentSrc || sourceImage.src;
     lightboxImage.alt = sourceImage.alt;
-    lightboxImage.style.cssText = sourceImage.style.cssText;
     counter.textContent = `${currentIndex + 1} / ${galleryItems.length}`;
   }
 

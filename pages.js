@@ -19,6 +19,7 @@ const pages = {
   gallery: "Gallery",
   contact: "Contact Us",
 };
+const bookingUrl = "https://www.lldtek.org/salon/appt/VFVGZk1USTFOekE9";
 const tel = "tel:+16172835167",
   phone = "(617) 283-5167",
   fb = "https://www.facebook.com/viviluxnails/";
@@ -59,7 +60,7 @@ const hero = `<section class="hero">
 </picture>
 <div class="intro"><p class="eyebrow">Welcome to</p><h1>Vivilux Nails</h1>
 <p class="description">Personalized nail care and relaxing spa treatments in Newton, Massachusetts.</p>
-<a class="button" href="${tel}" aria-label="Call Now ${phone}">${icon} Call Now</a></div>
+<a class="button" href="${bookingUrl}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 15l3 3 5-5"/></svg> Book Appointment</a></div>
 <a class="down" href="#about" aria-label="Scroll to About Us">
   <svg viewBox="0 0 28 28" aria-hidden="true">
     <g><path d="M14 5v18m-7-7 7 7 7-7"/><path d="M14 -23v18m-7-7 7 7 7-7"/></g>
@@ -136,8 +137,23 @@ function services(preview = false) {
     )
     .join("")}${foodMenu(preview)}</div></section>`;
 }
+const galleryImages = [
+  [45, "Icy blue nails with crystal flowers and copper tips"],
+  [46, "Pale yellow French tips with gold swirls and white flowers"],
+  [47, "Black and white star nails with silver rings"],
+  [48, "Red French tips with bows and pearl accents"],
+  [49, "Taupe and cream shimmer nails with leopard print"],
+  [50, "White stiletto nails with gold snowflakes and Christmas trees"],
+  [51, "Metallic blue tips with white stripes and crystal snowflakes"],
+  [52, "Ivory French tips with black polka dots and tiny bows"],
+  [53, "Rose pink pedicure with glitter accents"],
+  [54, "Dark teal shimmer pedicure with white stars"],
+  [55, "Silver holographic pedicure with fine heart outlines"],
+  [56, "Ruby red and cobalt blue abstract pedicure"],
+];
+
 const gallery = `<section class="gallery" id="gallery"><div class="gallery__header"><p class="eyebrow">Design Inspiration</p><h2>Nail Gallery</h2></div>
-<div class="gallery__grid">${["Sheer pink polish", "Burgundy almond nails", "Floral gold foil details", "Classic French tips"].map((design, i) => `<figure class="gallery__item"><button data-gallery-item aria-label="View ${design}"><img loading="lazy" src="images/designs.webp" alt="${design}" style="--x:${(i % 2) * 100}%;--y:${Math.floor(i / 2) * 100}%"></button></figure>`).join("")}</div>
+<div class="gallery__grid">${galleryImages.map(([id, design]) => `<figure class="gallery__item"><button data-gallery-item aria-label="View ${design}"><img loading="lazy" src="images/gallery/${id}.webp" alt="${design}"></button></figure>`).join("")}</div>
 <div class="gallery__cta"><p>See the latest from Vivilux Nails.</p><a href="${fb}">${facebookIcon}Follow on Facebook</a></div></section>`;
 const guestReviews = [
   [
@@ -246,7 +262,7 @@ const footer = `<footer class="site-footer" id="footer">
       <ul>${weekdays.map((day, i) => `<li><span>${day.slice(0, 3)}</span><span>${dailyHours(i)}</span></li>`).join("")}</ul>
     </div>
   </div>
-  <div class="footer-base"><span>© ${new Date().getFullYear()} Vivilux Nails. All rights reserved.</span><a href="${tel}">Call Now</a></div>
+  <div class="footer-base"><span>© ${new Date().getFullYear()} Vivilux Nails. All rights reserved.</span><a href="${bookingUrl}">Book Appointment</a></div>
 </footer>`;
 export function render(page) {
   const content = {
