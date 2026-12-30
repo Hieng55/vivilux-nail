@@ -259,7 +259,10 @@ const footer = `<footer class="site-footer" id="footer">
     </div>
     <div class="footer-panel footer-hours">
       <h2>Business Hours</h2>
-      <ul>${weekdays.map((day, i) => `<li><span>${day.slice(0, 3)}</span><span>${dailyHours(i)}</span></li>`).join("")}</ul>
+      <ul>
+        <li><span>Mon–Sat</span><span>${dailyHours(0)}</span></li>
+        <li><span>Sun</span><span>${dailyHours(6)}</span></li>
+      </ul>
     </div>
   </div>
   <div class="footer-base"><span>© ${new Date().getFullYear()} Vivilux Nails. All rights reserved.</span><a href="${bookingUrl}">Book Appointment</a></div>
