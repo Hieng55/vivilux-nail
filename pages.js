@@ -38,8 +38,8 @@ const location = encodeURIComponent(address);
 const map = "https://www.google.com/maps/search/?api=1&query=" + location;
 const brand =
   '<a class="brand" href="index.html"><img src="images/vivilux-nails.png" width="767" height="601" alt="Vivilux Nails"></a>';
-const icon =
-  '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h3l2 5-2.4 2.4a16 16 0 0 0 6 6L16 14l5 2v3q0 2-2 2C11 21 3 13 3 5Q3 3 5 3Z"/></svg>';
+const calendarIcon =
+  '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 15l3 3 5-5"/></svg>';
 const weekdays = [
   "Monday",
   "Tuesday",
@@ -60,7 +60,7 @@ const hero = `<section class="hero">
 </picture>
 <div class="intro"><p class="eyebrow">Welcome to</p><h1>Vivilux Nails</h1>
 <p class="description">Personalized nail care and relaxing spa treatments in Newton, Massachusetts.</p>
-<a class="button" href="${bookingUrl}"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M7 2v6M17 2v6M3 10h18M8 15l3 3 5-5"/></svg> Book Appointment</a></div>
+<a class="button" href="${bookingUrl}">${calendarIcon} Book Appointment</a></div>
 <a class="down" href="#about" aria-label="Scroll to About Us">
   <svg viewBox="0 0 28 28" aria-hidden="true">
     <g><path d="M14 5v18m-7-7 7 7 7-7"/><path d="M14 -23v18m-7-7 7 7 7-7"/></g>
@@ -78,13 +78,13 @@ const about = `<section class="about" id="about"><div class="about__layout"><div
 <p>Settle in for a classic manicure or unwind with a hot stone pedicure. Enjoy a complimentary drink and a sweet treat while we take care of the details.</p>
 <div class="about__details">
   <a class="detail-card" href="${map}"><span class="detail-card__number">01</span><span><strong>Location</strong>${address}</span></a>
-  <a class="detail-card" href="${tel}"><span class="detail-card__number">02</span><span><strong>Phone</strong>${phone}</span></a>
+  <a class="detail-card" href="${bookingUrl}"><span class="detail-card__number">02</span><span><strong>Online Booking</strong>Book Appointment</span></a>
   <div class="detail-card"><span class="detail-card__number">03</span><span><strong>Style</strong>Soft neutrals, classic French tips, and hand-painted details.</span></div>
 </div></div>
 <div class="commitment"><h3>Our Commitment</h3>
 <p><strong>Sterilization & Safety</strong><br>We use single-use tools for each guest and follow a comprehensive four-stage autoclave sterilization process for all reusable instruments.</p>
 <p><strong>Premium Quality Materials</strong><br>We carefully select high-quality, safe products that offer long-lasting results while being gentle on your nails.</p>
-<a class="about__call" href="${tel}">Call to Book</a></div>
+<a class="about__booking" href="${bookingUrl}">Book Appointment</a></div>
 <div class="hours-card"><div class="hours-card__header"><h3>Business Hours</h3><span class="hours-card__status" data-open-status></span></div>
 ${hoursList}</div>
 </div></section>`;
@@ -227,14 +227,14 @@ const contact = `<section class="contact" id="contact"><p class="eyebrow">Get in
     <svg class="contact-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 5-8 12-8 12S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>
     <p class="contact-label">Address</p><h3>Visit Our Salon</h3>
     <address>${address.replace(", Newton", "<br>Newton")}</address>
-    <div class="contact-actions">${directions}<a href="${tel}">Call to Book</a></div>
+    <div class="contact-actions">${directions}<a href="${bookingUrl}">Book Appointment</a></div>
   </div>
-  <div class="contact-card contact-phone">
-    <div class="contact-icon">${icon}</div>
-    <p class="contact-label">Phone</p><h3>Call Us Today</h3>
+  <div class="contact-card contact-booking">
+    <div class="contact-icon">${calendarIcon}</div>
+    <p class="contact-label">Online Booking</p><h3>Plan Your Visit</h3>
     <strong>Ready for your next appointment?</strong>
-    <p>Give us a call during business hours.</p>
-    <div class="contact-actions"><a href="${tel}">${phone}</a></div>
+    <p>Choose a service and an available time online.</p>
+    <div class="contact-actions"><a href="${bookingUrl}">Book Appointment</a></div>
     <div class="contact-social"><strong>Follow Us</strong>${socialLinks}</div>
   </div>
 </div>
@@ -254,7 +254,7 @@ const footer = `<footer class="site-footer" id="footer">
     <div class="footer-panel footer-contact">
       <h2>Contact Info</h2>
       <address><strong>Address</strong><a href="${map}">${address.replace(", Newton", "<br>Newton")}</a>
-      <strong>Phone</strong><a href="${tel}">${phone}</a></address>
+      <strong>Phone</strong>${phone}</address>
       ${directions}
     </div>
     <div class="footer-panel footer-hours">
@@ -286,7 +286,7 @@ export function render(page) {
         `<a href="${id}.html" ${id === page ? 'class="active" aria-current="page"' : ""}>${label}</a>`,
     )
     .join("")}</nav>
-<a class="phone-button" href="${tel}" aria-label="Call to book ${phone}">${icon}<span>${phone}</span></a></header>
+<a class="booking-button" href="${bookingUrl}" aria-label="Book Appointment">${calendarIcon}<span>Book Appointment</span></a></header>
 <main>${page === "index" ? content.index : content[page].replace("<h2", "<h1").replace("</h2>", "</h1>")}</main>
 ${footer}
 <script type="module" src="./assets/js/main.js"></script></body></html>`;

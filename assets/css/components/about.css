@@ -296,7 +296,7 @@ a.detail-card:focus-visible {
   white-space: nowrap;
 }
 
-.about__call {
+.about__booking {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -318,8 +318,8 @@ a.detail-card:focus-visible {
     transform var(--transition-fast);
 }
 
-.about__call:hover,
-.about__call:focus-visible {
+.about__booking:hover,
+.about__booking:focus-visible {
   background: var(--color-brand-dark);
   transform: translateY(-2px);
 }

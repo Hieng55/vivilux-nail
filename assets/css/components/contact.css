@@ -119,22 +119,22 @@
   background: var(--color-brand);
   color: white;
 }
-.contact-phone {
+.contact-booking {
   color: var(--color-surface);
   background: var(--color-brand);
   border-color: transparent;
 }
-.contact-phone:after {
+.contact-booking:after {
   background: #fff6e913;
 }
-.contact-phone .contact-label {
+.contact-booking .contact-label {
   color: inherit;
 }
-.contact-phone p:not(.contact-label) {
+.contact-booking p:not(.contact-label) {
   margin: 4px 0;
 }
-.contact-phone .contact-icon,
-.contact-phone .contact-actions a {
+.contact-booking .contact-icon,
+.contact-booking .contact-actions a {
   background: var(--color-surface);
   color: var(--color-brand);
 }
